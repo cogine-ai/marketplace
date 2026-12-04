@@ -46,6 +46,7 @@ MODEL_INVOKED = {
     "devex-review",
     "diagnosing-bugs",
     "domain-modeling",
+    "engineering-principles",
     "file-pr",
     "fix-ci",
     "frontend-design",
@@ -96,10 +97,36 @@ def load_frontmatter(path: Path):
 
 
 class BundleContractTests(unittest.TestCase):
-    def test_inventory_is_exactly_the_approved_40_skills(self):
+    def test_inventory_is_exactly_the_approved_41_skills(self):
         actual = {path.name for path in SKILLS_ROOT.iterdir() if path.is_dir()}
         self.assertEqual(USER_ONLY | MODEL_INVOKED, actual)
-        self.assertEqual(40, len(actual))
+        self.assertEqual(41, len(actual))
+
+    def test_engineering_principles_resolves_all_named_references(self):
+        root = SKILLS_ROOT / "engineering-principles"
+        _, index = load_frontmatter(root / "SKILL.md")
+        entries = re.findall(
+            r"^\| \[([^\]]+)\]\((references/principle-[\w-]+\.md)\) \| ([^|]+?) \|",
+            index,
+            re.MULTILINE,
+        )
+        self.assertEqual(24, len(entries))
+        self.assertEqual(24, len({title for title, _, _ in entries}))
+        self.assertEqual(24, len({alias for _, _, alias in entries}))
+        self.assertEqual(
+            {root / path for _, path, _ in entries},
+            set((root / "references").glob("*.md")),
+        )
+        self.assertEqual([root / "SKILL.md"], list(root.rglob("SKILL.md")))
+        for title, path, _ in entries:
+            with self.subTest(principle=title):
+                leaf = root / path
+                metadata, body = load_frontmatter(leaf)
+                self.assertEqual(leaf.stem, metadata["name"])
+                self.assertIn(f"\n# {title}\n", body)
+                for target in re.findall(r"\]\(([^)]+)\)", body):
+                    if "://" not in target:
+                        self.assertTrue((leaf.parent / target).is_file(), target)
 
     def test_every_skill_has_matching_frontmatter_and_openai_metadata(self):
         for skill_dir in sorted(SKILLS_ROOT.iterdir()):
@@ -161,7 +188,7 @@ class BundleContractTests(unittest.TestCase):
         readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
         listed = set(re.findall(r"^- `([a-z0-9-]+)`$", readme, re.MULTILINE))
         self.assertEqual(USER_ONLY | MODEL_INVOKED, listed)
-        self.assertIn("40 skill", readme)
+        self.assertIn("41 skill", readme)
         for manifest_path in [
             PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
             PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
@@ -172,7 +199,7 @@ class BundleContractTests(unittest.TestCase):
                 json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text())["version"],
                 manifest["version"],
             )
-            self.assertIn("Forty focused", manifest["description"])
+            self.assertIn("Forty-one focused", manifest["description"])
 
     def test_host_specific_update_instructions_verify_the_installed_version(self):
         readme = (PLUGIN_ROOT.parents[1] / "README.md").read_text(encoding="utf-8")

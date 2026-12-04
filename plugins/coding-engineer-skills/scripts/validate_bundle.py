@@ -42,6 +42,7 @@ MODEL_INVOKED = {
     "devex-review",
     "diagnosing-bugs",
     "domain-modeling",
+    "engineering-principles",
     "file-pr",
     "fix-ci",
     "frontend-design",
@@ -126,8 +127,8 @@ def validate_inventory(errors):
             f"skill inventory differs: missing={sorted(expected - actual)} "
             f"extra={sorted(actual - expected)}"
         )
-    if len(actual) != 40:
-        errors.append(f"expected 40 skills, found {len(actual)}")
+    if len(actual) != 41:
+        errors.append(f"expected 41 skills, found {len(actual)}")
 
     for name in sorted(actual):
         skill_dir = SKILLS_ROOT / name
@@ -210,8 +211,8 @@ def validate_metadata(errors):
     expected = USER_ONLY | MODEL_INVOKED
     if listed != expected:
         errors.append("plugin README skill list differs from the directory inventory")
-    if "40 skill" not in readme:
-        errors.append("plugin README does not state the 40-skill inventory")
+    if "41 skill" not in readme:
+        errors.append("plugin README does not state the 41-skill inventory")
 
     versions = []
     for manifest_path in (
@@ -222,8 +223,8 @@ def validate_metadata(errors):
         versions.append(manifest.get("version"))
         if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", manifest.get("version", "")):
             errors.append(f"{manifest_path}: invalid semantic version")
-        if "Forty focused" not in manifest.get("description", ""):
-            errors.append(f"{manifest_path}: description does not state Forty focused skills")
+        if "Forty-one focused" not in manifest.get("description", ""):
+            errors.append(f"{manifest_path}: description does not state Forty-one focused skills")
 
     marketplace = load_json(REPO_ROOT / ".claude-plugin" / "marketplace.json")
     entries = {entry["name"]: entry for entry in marketplace.get("plugins", [])}
@@ -231,8 +232,8 @@ def validate_metadata(errors):
     versions.append(coding.get("version"))
     if len(set(versions)) != 1:
         errors.append("coding versions differ between manifests and marketplace")
-    if "Forty focused" not in coding.get("description", ""):
-        errors.append("marketplace description does not state Forty focused skills")
+    if "Forty-one focused" not in coding.get("description", ""):
+        errors.append("marketplace description does not state Forty-one focused skills")
 
 
 def validate_lock(errors, matt_root=None):

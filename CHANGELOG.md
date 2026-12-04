@@ -1,5 +1,9 @@
 # Changelog
 
+## Coding Engineer Skills 0.6.1 — 2026-12-05
+
+- Add `engineering-principles` with 24 pstack principles selectable by scenario, English or Chinese name, or upstream ID.
+
 ## Coding Engineer Skills 0.6.0 — 2026-12-05
 
 - Add four explicit pstack skills. `unslop` edits a draft, `bro` simplifies the previous reply, `benchmark-checklist` validates performance measurements, and `blast-radius` traces downstream effects.

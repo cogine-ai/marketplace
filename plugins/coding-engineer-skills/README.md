@@ -3,7 +3,7 @@
 Coding Engineer Skills is a deliberately curated engineering toolkit for
 Codex and Claude Code. It favors Cogine's own workflows and lightweight
 engineering skills. It does not bundle the full `superpowers` workflow pack.
-The plugin contains 40 skills.
+The plugin contains 41 skills.
 
 ## Included skills
 
@@ -19,10 +19,11 @@ The plugin contains 40 skills.
 - `cogine-multirepo-worker`
 - `cogine-power-gates`
 
-### Architecture, domain, debugging, and testing — 7
+### Architecture, domain, debugging, and testing — 8
 
 - `codebase-design`
 - `domain-modeling`
+- `engineering-principles`
 - `grilling`
 - `improve-codebase-architecture`
 - `diagnosing-bugs`
@@ -73,6 +74,11 @@ Use `benchmark-checklist` to validate a measured speedup or regression and
 to edit a piece of writing and `bro` to simplify the previous reply.
 All four run on explicit invocation.
 
+`engineering-principles` is available by scenario or by name. For example,
+ask how to handle a write retried after a crash, or ask
+“用 engineering-principles 的「质疑前提」看看为什么两次修复都失败了”。
+Its [index](skills/engineering-principles/SKILL.md) links all 24 rules.
+
 ## Design choices
 
 - Cogine-authored and Cogine-adapted skills are preferred where they solve the
@@ -97,7 +103,7 @@ All four run on explicit invocation.
   GitHub CLI, Playwright, or a browser-capable host. Their instructions retain
   their own capability checks and fallbacks.
 - Fourteen workflow commands are explicit-only in both hosts. The remaining
-  twenty-six skills are model-invokable. Full skill bodies are loaded only
+  twenty-seven skills are model-invokable. Full skill bodies are loaded only
   when invoked.
 - Local cross-skill calls use the full `coding-engineer-skills:<skill>`
   identity. The unmodified tstack skills keep their upstream references.

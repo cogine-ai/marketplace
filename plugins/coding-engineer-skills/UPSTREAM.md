@@ -8,6 +8,13 @@ uses host-appropriate CPU discovery and gives standalone investigation advice. `
 runs independently of pstack’s other commands. The host metadata is local.
 The original MIT license is in `LICENSES/MIT-Lauren-Tan.txt`.
 
+`engineering-principles` uses the same pinned revision. Its bilingual index
+maps the 24 `pstack/skills/principle-*/SKILL.md` files to
+`skills/engineering-principles/references/principle-*.md`. The two links to
+companion skills resolve to the packaged benchmark checklist and upstream
+TypeScript guide. All other reference bytes match upstream. The index and
+Codex invocation metadata are maintained here.
+
 ## Good Offence — 2026-10-28 (package 0.2.6 candidate)
 
 `good-offence` is maintained here, adapted from Cogine's
