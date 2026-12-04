@@ -15,6 +15,14 @@ companion skills resolve to the packaged benchmark checklist and upstream
 TypeScript guide. All other reference bytes match upstream. The index and
 Codex invocation metadata are maintained here.
 
+The captured-evidence path in `diagnosing-bugs` adapts pstack’s
+[`trace-forensics` playbook](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/trace-forensics.md).
+The existing reproduction workflow retains its Matt Pocock source pin in
+`UPSTREAM_LOCK.json`. `project-verification` combines pstack’s
+[`create-verification-skill`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/create-verification-skill/SKILL.md) and
+[`maintain-verification-skill`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/maintain-verification-skill/SKILL.md)
+into one portable workflow for repository-local skills.
+
 ## Good Offence — 2026-10-28 (package 0.2.6 candidate)
 
 `good-offence` is maintained here, adapted from Cogine's

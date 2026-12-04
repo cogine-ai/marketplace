@@ -59,6 +59,7 @@ MODEL_INVOKED = {
     "leaving-pr-comments",
     "modernize",
     "plan-devex-review",
+    "project-verification",
     "run-smoke-tests",
     "shadcn",
     "sol-loop",
@@ -100,10 +101,10 @@ def load_frontmatter(path: Path):
 
 
 class BundleContractTests(unittest.TestCase):
-    def test_inventory_is_exactly_the_approved_44_skills(self):
+    def test_inventory_is_exactly_the_approved_45_skills(self):
         actual = {path.name for path in SKILLS_ROOT.iterdir() if path.is_dir()}
         self.assertEqual(USER_ONLY | MODEL_INVOKED, actual)
-        self.assertEqual(44, len(actual))
+        self.assertEqual(45, len(actual))
 
     def test_engineering_principles_resolves_all_named_references(self):
         root = SKILLS_ROOT / "engineering-principles"
@@ -191,7 +192,7 @@ class BundleContractTests(unittest.TestCase):
         readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
         listed = set(re.findall(r"^- `([a-z0-9-]+)`$", readme, re.MULTILINE))
         self.assertEqual(USER_ONLY | MODEL_INVOKED, listed)
-        self.assertIn("44 skill", readme)
+        self.assertIn("45 skill", readme)
         for manifest_path in [
             PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
             PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
@@ -202,7 +203,7 @@ class BundleContractTests(unittest.TestCase):
                 json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text())["version"],
                 manifest["version"],
             )
-            self.assertIn("Forty-four focused", manifest["description"])
+            self.assertIn("Forty-five focused", manifest["description"])
 
     def test_host_specific_update_instructions_verify_the_installed_version(self):
         readme = (PLUGIN_ROOT.parents[1] / "README.md").read_text(encoding="utf-8")

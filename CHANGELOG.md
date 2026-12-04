@@ -1,5 +1,10 @@
 # Changelog
 
+## Coding Engineer Skills 0.6.3 — 2026-12-05
+
+- Diagnose incidents from existing captures when a reproduction is unavailable.
+- Add `project-verification` to create and maintain a project-local acceptance skill and exercise its documented user journeys.
+
 ## Coding Engineer Skills 0.6.2 — 2026-12-05
 
 - Add `in-your-own-words` to restate a goal, `reframe` to find precise terminology, and `sharpen` to rewrite a prompt. Each skill runs on explicit invocation.

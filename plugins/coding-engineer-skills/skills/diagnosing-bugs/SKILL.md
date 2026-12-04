@@ -1,11 +1,11 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Diagnose bugs and performance regressions from a reproducible failure or an existing incident capture such as a crash log, trace, CPU profile, or heap snapshot.
 ---
 
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+When the symptom can be exercised, follow the reproduction loop in phases 1–6. When a recording or incident log is the only available evidence, use the captured-evidence path below. A read-only diagnosis can finish there.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
@@ -13,7 +13,14 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear me
 
 This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
 
-If the redacted output is not enough to diagnose the bug, say so and ask the user.
+Preserve the original capture. Quote the smallest redacted excerpt that supports the finding.
+
+## Diagnose from captured evidence
+
+1. Identify the reported symptom and the relevant part of the capture. Record the format, build, time window, process/thread or request ID when available. Check truncated windows, sampling, units and clock differences before joining records.
+2. Inspect the artifact with a reader appropriate to its format. For a crash, follow the faulting thread and exception chain. For CPU samples, distinguish self time from time in descendants. For a heap snapshot, follow the retaining path. For logs or a trace, reconstruct the sequence for the affected operation. Record a locator another engineer can find, such as a timestamp, event ID, frame or node.
+3. Map the signal to the matching build and source if available. Compare a healthy capture or an unaffected operation when one exists. A hot frame, a nearby log entry, or a missing event in a partial capture can support a hypothesis without establishing causation.
+4. Report what the capture establishes, the strongest remaining explanation and the cheapest observation that would distinguish it from alternatives. State any missing symbols, version or coverage that limits the conclusion. If the evidence identifies the mechanism, explain how. If it yields a runnable check, use Phase 1 to verify any requested fix. An artifact-only analysis can deliver findings without reproducing the incident or claiming a fix.
 
 ## Phase 1: Build a feedback loop
 
@@ -52,7 +59,7 @@ The goal is not a clean repro but a **higher reproduction rate**. Loop the trigg
 
 ### When you genuinely cannot build a loop
 
-Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
+If a capture is available, continue with the captured-evidence path. Otherwise say what you tried and identify the smallest missing input that would move the diagnosis forward, such as a failing input, a redacted capture or access to a reproducing environment.
 
 ### Completion criterion: a tight loop that goes red
 
