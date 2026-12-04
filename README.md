@@ -30,7 +30,7 @@ Adding the Marketplace registers its catalog; it does not install every plugin.
 | --- | ---: | --- |
 | [`coginex`](plugins/coginex/README.md) | 5 | CogineX tasks, documents, images, communication, calendar, routines, bots, and CRM through the remote MCP toolset. Shared skills and native OAuth; Codex, Claude Code and Cursor guidance. |
 | `design-engineer-skills` | 8 | UI prototyping, supplementary marketing-page candidates, frontend library selection, polish, animation review, and motion design. |
-| `coding-engineer-skills` | 41 | Specs, implementation, domain and architecture design, isolated worktrees, frontend and React work, debugging, testing, independent review, security, Git/CI, and multi-repository orchestration. |
+| `coding-engineer-skills` | 44 | Specs, implementation, domain and architecture design, isolated worktrees, frontend and React work, debugging, testing, independent review, security, Git/CI, and multi-repository orchestration. |
 | `product-manager-skills` | 17 | Strategy, product judgment, discovery, research, PRDs, prototypes, roadmaps, metrics, design, architecture diagrams, UX audits, specs, and tickets. |
 | `growth-and-gtm-skills` | 18 | Product marketing, growth models, channels, acquisition, conversion, retention, measurement, PLG sales assist, and recurring execution. |
 | `sales-skills` | 12 | Founder-led selling, first customers, prospecting, outreach, calls, enablement, enterprise accounts, pipeline review, and PLG sales integration. |
@@ -149,7 +149,7 @@ plugins/design-engineer-skills/
 plugins/coding-engineer-skills/
   .codex-plugin/plugin.json            # Codex manifest
   .claude-plugin/plugin.json           # Claude Code manifest
-  skills/                              # 41 shared skills
+  skills/                              # 44 shared skills
 plugins/product-manager-skills/
   .codex-plugin/plugin.json            # Codex manifest
   .claude-plugin/plugin.json           # Claude Code manifest

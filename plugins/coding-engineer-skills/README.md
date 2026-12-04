@@ -3,9 +3,20 @@
 Coding Engineer Skills is a deliberately curated engineering toolkit for
 Codex and Claude Code. It favors Cogine's own workflows and lightweight
 engineering skills. It does not bundle the full `superpowers` workflow pack.
-The plugin contains 41 skills.
+The plugin contains 44 skills.
 
 ## Included skills
+
+### Clarifying a request — 3
+
+- `in-your-own-words`
+- `reframe`
+- `sharpen`
+
+Call `in-your-own-words` to hear how the agent understands your goal.
+Use `reframe` when you need terms for the problem, or `sharpen` when you
+want a prompt with better evidence, methods, and acceptance criteria.
+Each can be invoked independently.
 
 ### Specs and delivery — 3
 
@@ -102,7 +113,7 @@ Its [index](skills/engineering-principles/SKILL.md) links all 24 rules.
 - Some skills need local tools or services for their full workflow, such as
   GitHub CLI, Playwright, or a browser-capable host. Their instructions retain
   their own capability checks and fallbacks.
-- Fourteen workflow commands are explicit-only in both hosts. The remaining
+- Seventeen workflow commands are explicit-only in both hosts. The remaining
   twenty-seven skills are model-invokable. Full skill bodies are loaded only
   when invoked.
 - Local cross-skill calls use the full `coding-engineer-skills:<skill>`

@@ -1,5 +1,9 @@
 # Changelog
 
+## Coding Engineer Skills 0.6.2 — 2026-12-05
+
+- Add `in-your-own-words` to restate a goal, `reframe` to find precise terminology, and `sharpen` to rewrite a prompt. Each skill runs on explicit invocation.
+
 ## Coding Engineer Skills 0.6.1 — 2026-12-05
 
 - Add `engineering-principles` with 24 pstack principles selectable by scenario, English or Chinese name, or upstream ID.

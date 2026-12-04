@@ -7,7 +7,8 @@ packaging and material unless a skill or source states otherwise.
 ## Lauren Tan
 
 The 24 rules in `engineering-principles/references`, along with
-`unslop`, `bro`, `benchmark-checklist`, and `blast-radius`, come from
+`unslop`, `bro`, `benchmark-checklist`, `blast-radius`, `reframe`,
+`sharpen`, and `in-your-own-words`, come from
 [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack),
 copyright (c) 2026 Lauren Tan. The MIT license and copyright notice are
 included in `LICENSES/MIT-Lauren-Tan.txt`.
