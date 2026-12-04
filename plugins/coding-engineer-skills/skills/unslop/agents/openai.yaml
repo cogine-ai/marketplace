@@ -1,0 +1,7 @@
+interface:
+  display_name: "Unslop"
+  short_description: "Edit out AI writing patterns while preserving meaning"
+  default_prompt: "Use $unslop to edit this text while preserving my meaning and voice."
+
+policy:
+  allow_implicit_invocation: false

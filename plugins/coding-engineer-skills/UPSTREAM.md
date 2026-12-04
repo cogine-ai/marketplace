@@ -1,5 +1,13 @@
 # Upstream sources
 
+## pstack — 2026-12-05
+
+The four explicit skills come from [Lauren Tan’s pstack v0.15.51](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills).
+`unslop` and `bro` retain their original Markdown. `benchmark-checklist`
+uses host-appropriate CPU discovery and gives standalone investigation advice. `blast-radius` supports local diffs and
+runs independently of pstack’s other commands. The host metadata is local.
+The original MIT license is in `LICENSES/MIT-Lauren-Tan.txt`.
+
 ## Good Offence — 2026-10-28 (package 0.2.6 candidate)
 
 `good-offence` is maintained here, adapted from Cogine's

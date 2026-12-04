@@ -1,0 +1,7 @@
+interface:
+  display_name: "Blast Radius"
+  short_description: "Check downstream effects of a code change"
+  default_prompt: "Use $blast-radius to trace what this change could break and verify the critical assumption."
+
+policy:
+  allow_implicit_invocation: false

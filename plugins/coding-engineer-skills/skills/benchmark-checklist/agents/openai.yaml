@@ -1,0 +1,7 @@
+interface:
+  display_name: "Benchmark Checklist"
+  short_description: "Check whether a performance result holds up"
+  default_prompt: "Use $benchmark-checklist to check whether this performance comparison supports its conclusion."
+
+policy:
+  allow_implicit_invocation: false

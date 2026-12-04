@@ -4,6 +4,13 @@ This plugin contains Cogine-authored material and redistributed third-party
 skill content. The repository-level `LICENSE` applies to Cogine-authored
 packaging and material unless a skill or source states otherwise.
 
+## Lauren Tan
+
+`unslop`, `bro`, `benchmark-checklist`, and `blast-radius` come from
+[Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack),
+copyright (c) 2026 Lauren Tan. The MIT license and copyright notice are
+included in `LICENSES/MIT-Lauren-Tan.txt`.
+
 ## Matt Pocock
 
 Nine skills are copied or adapted from

@@ -1,5 +1,9 @@
 # Changelog
 
+## Coding Engineer Skills 0.6.0 — 2026-12-05
+
+- Add four explicit pstack skills. `unslop` edits a draft, `bro` simplifies the previous reply, `benchmark-checklist` validates performance measurements, and `blast-radius` traces downstream effects.
+
 ## Coding Engineer Skills 0.5.4 — 2026-11-21
 
 - Allow `council` to invoke Claude Opus through Cursor or Antigravity and use
