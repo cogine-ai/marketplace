@@ -1,5 +1,22 @@
 # Changelog
 
+## Coding Engineer Skills 0.6.3 — 2026-12-05
+
+- Diagnose incidents from existing captures when a reproduction is unavailable.
+- Add `project-verification` to create and maintain a project-local acceptance skill and exercise its documented user journeys.
+
+## Coding Engineer Skills 0.6.2 — 2026-12-05
+
+- Add `in-your-own-words` to restate a goal, `reframe` to find precise terminology, and `sharpen` to rewrite a prompt. Each skill runs on explicit invocation.
+
+## Coding Engineer Skills 0.6.1 — 2026-12-05
+
+- Add `engineering-principles` with 24 pstack principles selectable by scenario, English or Chinese name, or upstream ID.
+
+## Coding Engineer Skills 0.6.0 — 2026-12-05
+
+- Add four explicit pstack skills. `unslop` edits a draft, `bro` simplifies the previous reply, `benchmark-checklist` validates performance measurements, and `blast-radius` traces downstream effects.
+
 ## Coding Engineer Skills 0.5.4 — 2026-11-21
 
 - Allow `council` to invoke Claude Opus through Cursor or Antigravity and use

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Find precise terms for the problem and reframe the brief"
+  default_prompt: "Use $reframe to find the right terms and rewrite my description."
+
+policy:
+  allow_implicit_invocation: false

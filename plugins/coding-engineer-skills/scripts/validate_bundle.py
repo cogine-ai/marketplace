@@ -15,16 +15,23 @@ REPO_ROOT = PLUGIN_ROOT.parents[1]
 SKILLS_ROOT = PLUGIN_ROOT / "skills"
 
 USER_ONLY = {
+    "benchmark-checklist",
+    "blast-radius",
+    "bro",
     "cogine-multirepo-worker",
     "cogine-orchestrator",
     "full-stop",
     "improve-codebase-architecture",
+    "in-your-own-words",
     "local-ultra-review",
     "planmode-engineer",
+    "reframe",
     "review-and-ship",
     "security-best-practices",
+    "sharpen",
     "to-spec",
     "to-tickets",
+    "unslop",
 }
 
 MODEL_INVOKED = {
@@ -38,6 +45,7 @@ MODEL_INVOKED = {
     "devex-review",
     "diagnosing-bugs",
     "domain-modeling",
+    "engineering-principles",
     "file-pr",
     "fix-ci",
     "frontend-design",
@@ -47,6 +55,7 @@ MODEL_INVOKED = {
     "leaving-pr-comments",
     "modernize",
     "plan-devex-review",
+    "project-verification",
     "run-smoke-tests",
     "shadcn",
     "sol-loop",
@@ -122,8 +131,8 @@ def validate_inventory(errors):
             f"skill inventory differs: missing={sorted(expected - actual)} "
             f"extra={sorted(actual - expected)}"
         )
-    if len(actual) != 36:
-        errors.append(f"expected 36 skills, found {len(actual)}")
+    if len(actual) != 45:
+        errors.append(f"expected 45 skills, found {len(actual)}")
 
     for name in sorted(actual):
         skill_dir = SKILLS_ROOT / name
@@ -206,8 +215,8 @@ def validate_metadata(errors):
     expected = USER_ONLY | MODEL_INVOKED
     if listed != expected:
         errors.append("plugin README skill list differs from the directory inventory")
-    if "36 skill" not in readme:
-        errors.append("plugin README does not state the 36-skill inventory")
+    if "45 skill" not in readme:
+        errors.append("plugin README does not state the 45-skill inventory")
 
     versions = []
     for manifest_path in (
@@ -218,8 +227,8 @@ def validate_metadata(errors):
         versions.append(manifest.get("version"))
         if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", manifest.get("version", "")):
             errors.append(f"{manifest_path}: invalid semantic version")
-        if "Thirty-six focused" not in manifest.get("description", ""):
-            errors.append(f"{manifest_path}: description does not state Thirty-six focused skills")
+        if "Forty-five focused" not in manifest.get("description", ""):
+            errors.append(f"{manifest_path}: description does not state Forty-five focused skills")
 
     marketplace = load_json(REPO_ROOT / ".claude-plugin" / "marketplace.json")
     entries = {entry["name"]: entry for entry in marketplace.get("plugins", [])}
@@ -227,8 +236,8 @@ def validate_metadata(errors):
     versions.append(coding.get("version"))
     if len(set(versions)) != 1:
         errors.append("coding versions differ between manifests and marketplace")
-    if "Thirty-six focused" not in coding.get("description", ""):
-        errors.append("marketplace description does not state Thirty-six focused skills")
+    if "Forty-five focused" not in coding.get("description", ""):
+        errors.append("marketplace description does not state Forty-five focused skills")
 
 
 def validate_lock(errors, matt_root=None):

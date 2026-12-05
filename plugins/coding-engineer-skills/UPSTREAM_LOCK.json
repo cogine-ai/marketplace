@@ -98,14 +98,16 @@
       "upstream_path": "skills/engineering/diagnosing-bugs",
       "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
       "status": "reviewed-current-source",
-      "adaptations": [],
+      "adaptations": [
+        "SKILL.md: select captured-evidence diagnosis when an incident cannot be reproduced; retain the runnable reproduction and fix workflow."
+      ],
       "files": {
         "SKILL.md": {
           "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
           "source_path": "skills/engineering/diagnosing-bugs/SKILL.md",
           "upstream_sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
-          "local_sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
-          "mapping": "byte-identical"
+          "local_sha256": "4755f39fa62c173c66ebc7af3eee138e83b7c14c69768b83fa3b62f3385ed598",
+          "mapping": "adapted"
         },
         "agents/openai.yaml": {
           "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",

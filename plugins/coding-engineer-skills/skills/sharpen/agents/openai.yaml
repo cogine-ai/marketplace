@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Sharpen a prompt with better methods and evidence"
+  default_prompt: "Use $sharpen to rewrite my prompt with stronger methods and a clear way to verify the result."
+
+policy:
+  allow_implicit_invocation: false

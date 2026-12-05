@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Principles"
+  short_description: "Choose a pstack engineering principle by name or situation"
+  default_prompt: "Use $engineering-principles to apply the relevant principle and explain the decision it changes."
