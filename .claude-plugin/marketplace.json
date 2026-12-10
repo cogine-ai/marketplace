@@ -61,6 +61,13 @@
       "description": "Turn real content into browser-openable HTML presentations with 87 Cogine AI slide templates.",
       "version": "0.1.1",
       "category": "productivity"
+    },
+    {
+      "name": "amind-fde",
+      "source": "./plugins/amind-fde",
+      "description": "Use evidence from Anthropic field teams to select enterprise AI use cases, design pilots, evaluate results and plan handoff.",
+      "version": "0.1.0",
+      "category": "productivity"
     }
   ]
 }
