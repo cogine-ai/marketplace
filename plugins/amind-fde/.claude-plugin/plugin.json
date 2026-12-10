@@ -1,0 +1,19 @@
+{
+  "name": "amind-fde",
+  "version": "0.1.0",
+  "description": "Use evidence from Anthropic field teams to select enterprise AI use cases, design pilots, evaluate results and plan handoff.",
+  "author": {
+    "name": "AMind contributors",
+    "url": "https://github.com/lc708/AMind"
+  },
+  "homepage": "https://github.com/cogine-ai/marketplace/tree/main/plugins/amind-fde",
+  "repository": "https://github.com/cogine-ai/marketplace",
+  "license": "Apache-2.0",
+  "keywords": [
+    "fde",
+    "enterprise-ai",
+    "customer-discovery",
+    "pilot",
+    "evaluation"
+  ]
+}

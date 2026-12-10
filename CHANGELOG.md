@@ -1,5 +1,9 @@
 # Changelog
 
+## AMind FDE 0.1.0 — 2026-12-10
+
+- Add one enterprise field engineering skill for Codex and Claude Code. The release includes 22 sources, 45 traceable claims, eight delivery worksheets and an offline pilot cost calculator.
+
 ## Coding Engineer Skills 0.6.3 — 2026-12-05
 
 - Diagnose incidents from existing captures when a reproduction is unavailable.

@@ -1,0 +1,37 @@
+{
+  "name": "amind-fde",
+  "version": "0.1.0",
+  "description": "Use evidence from Anthropic field teams to select enterprise AI use cases, design pilots, evaluate results and plan handoff.",
+  "author": {
+    "name": "AMind contributors",
+    "url": "https://github.com/lc708/AMind"
+  },
+  "homepage": "https://github.com/cogine-ai/marketplace/tree/main/plugins/amind-fde",
+  "repository": "https://github.com/cogine-ai/marketplace",
+  "license": "Apache-2.0",
+  "keywords": [
+    "fde",
+    "enterprise-ai",
+    "customer-discovery",
+    "pilot",
+    "evaluation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AMind FDE",
+    "shortDescription": "Research field engineering practice and plan enterprise AI pilots.",
+    "longDescription": "Search attributed field reports and interviews. Plan a customer pilot, estimate operating costs and decide what evidence supports launch and handoff. The bundled Python tools run offline.",
+    "developerName": "AMind contributors",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/lc708/AMind",
+    "capabilities": [
+      "Customer discovery",
+      "Pilot evaluation",
+      "Evidence lookup"
+    ],
+    "defaultPrompt": [
+      "用 $amind-fde:amind-fde 帮我筛选一个企业 AI 场景，列出试点验收条件和交接负责人。",
+      "Use $amind-fde:amind-fde to trace what Anthropic engineers have said about selecting customer engagements."
+    ]
+  }
+}

@@ -35,12 +35,12 @@ Adding the Marketplace registers its catalog; it does not install every plugin.
 | `growth-and-gtm-skills` | 18 | Product marketing, growth models, channels, acquisition, conversion, retention, measurement, PLG sales assist, and recurring execution. |
 | `sales-skills` | 12 | Founder-led selling, first customers, prospecting, outreach, calls, enablement, enterprise accounts, pipeline review, and PLG sales integration. |
 | `founder-ceo-skills` | 17 | Founder judgment, product-market fit, strategy, decisions, planning, architecture diagrams, organization, finance, fundraising, and board communication. |
+| [`amind-fde`](plugins/amind-fde/README.md) | 1 | Use Anthropic field reports and interviews for customer discovery, enterprise AI pilots, go-live decisions and handoff. Codex and Claude Code. |
 | [`ai-slide-templates`](plugins/ai-slide-templates/README.md) | 1 | Create HTML presentations from 87 templates, with outline preparation, visual previews and browser verification. Codex and Claude Code. |
 | [`cursourcing`](https://github.com/cogine-ai/cursourcing) | 1 | **Your Codex just hired Cursor.** Cursor delivers the first complete result; Codex takes over acceptance and local corrections. Codex only. |
 
-The Codex catalog contains nine plugins. AI Slide Templates, CogineX and the six role-based skill
-plugins are also available in Claude Code; Cursourcing targets Codex and requires Node.js 22+
-and an authenticated Cursor CLI.
+The Codex catalog contains ten plugins. Nine are also available in Claude Code, including AMind FDE.
+Cursourcing targets Codex and requires Node.js 22+ and an authenticated Cursor CLI.
 
 Install any plugin from the table with its ID:
 
@@ -99,8 +99,8 @@ prepared source versions do not imply a published or installed update.
 
 ## Compatibility
 
-Codex is the primary target. AI Slide Templates, CogineX and the six role-based plugins also ship
-native Claude Code manifests while sharing the same skill folders:
+Codex is the primary target. AMind FDE, AI Slide Templates, CogineX and the six role-based plugins also ship
+native Claude Code manifests that load the same skill folders.
 
 - Codex catalog: `.agents/plugins/marketplace.json`
 - Codex manifests: `plugins/*/.codex-plugin/plugin.json`
@@ -172,6 +172,10 @@ plugins/coginex/
   .mcp.json                           # Full remote CogineX MCP via OAuth
   skills/                              # 5 shared skills
   docs/                                # Capabilities, source review, validation
+plugins/amind-fde/
+  .codex-plugin/plugin.json            # Codex manifest
+  .claude-plugin/plugin.json           # Claude Code manifest
+  skills/amind-fde/                    # Offline evidence, delivery worksheets and pilot calculator
 plugins/ai-slide-templates/
   .codex-plugin/plugin.json            # Codex manifest
   .claude-plugin/plugin.json           # Claude Code manifest

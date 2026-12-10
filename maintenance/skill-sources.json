@@ -39,6 +39,22 @@
         "plugins/ai-slide-templates/.claude-plugin/plugin.json"
       ],
       "distribution_rule": "Maintain deck workflow and templates in ai-slide-templates. Maintain plugin manifests, pinned library setup and the documented setup adaptation here. Review upstream changes and update library.json deliberately; do not track main at runtime. Preserve skill invocation metadata, legacy skillset copies, installed overrides and installer origin records. No local entry is disabled by this addition."
+    },
+    {
+      "name": "amind-fde",
+      "reviewed_on": "2026-12-10",
+      "authority": {
+        "kind": "external repository canonical skill",
+        "repository": "https://github.com/lc708/AMind",
+        "path": "skills/amind-fde",
+        "commit": "7e8b249351201711546da1dc8725ed1bf25f82dc"
+      },
+      "marketplace_consumer": "plugins/amind-fde",
+      "host_manifests": [
+        "plugins/amind-fde/.codex-plugin/plugin.json",
+        "plugins/amind-fde/.claude-plugin/plugin.json"
+      ],
+      "distribution_rule": "Copy the complete skill from the pinned AMind commit and include its root LICENSE and NOTICE. Qualify the Codex default prompt with the plugin namespace. Update both manifests and the Claude catalog version together."
     }
   ],
   "power_authority": {
