@@ -30,7 +30,8 @@ Adding the Marketplace registers its catalog; it does not install every plugin.
 | --- | ---: | --- |
 | [`coginex`](plugins/coginex/README.md) | 5 | CogineX tasks, documents, images, communication, calendar, routines, bots, and CRM through the remote MCP toolset. Shared skills and native OAuth; Codex, Claude Code and Cursor guidance. |
 | `design-engineer-skills` | 8 | UI prototyping, supplementary marketing-page candidates, frontend library selection, polish, animation review, and motion design. |
-| `coding-engineer-skills` | 46 | Specs, implementation, domain and architecture design, isolated worktrees, frontend and React work, debugging, testing, independent review, security, Git/CI, and multi-repository orchestration. |
+| `coding-engineer-skills` | 40 | Specs, implementation, domain and architecture design, isolated worktrees, frontend and React work, debugging, testing, independent review, security, and PR delivery. |
+| [`auto-agents`](plugins/auto-agents/README.md) | 2 | Optional multi-repository coordination for Cogine. Requires Codex thread tools and the Auto-agents checkout. |
 | `product-manager-skills` | 17 | Strategy, product judgment, discovery, research, PRDs, prototypes, roadmaps, metrics, design, architecture diagrams, UX audits, specs, and tickets. |
 | `growth-and-gtm-skills` | 18 | Product marketing, growth models, channels, acquisition, conversion, retention, measurement, PLG sales assist, and recurring execution. |
 | `sales-skills` | 12 | Founder-led selling, first customers, prospecting, outreach, calls, enablement, enterprise accounts, pipeline review, and PLG sales integration. |
@@ -39,7 +40,7 @@ Adding the Marketplace registers its catalog; it does not install every plugin.
 | [`ai-slide-templates`](plugins/ai-slide-templates/README.md) | 1 | Create HTML presentations from 93 templates, with outline preparation, visual previews and browser verification. Codex and Claude Code. |
 | [`cursourcing`](https://github.com/cogine-ai/cursourcing) | 1 | **Your Codex just hired Cursor.** Cursor delivers the first complete result; Codex takes over acceptance and local corrections. Codex only. |
 
-The Codex catalog contains ten plugins. Nine are also available in Claude Code, including AMind FDE.
+The Codex catalog contains eleven plugins. Ten are also available in Claude Code.
 Cursourcing targets Codex and requires Node.js 22+ and an authenticated Cursor CLI.
 
 Install any plugin from the table with its ID:
@@ -71,6 +72,14 @@ new investigation, substantial rework or explicit user direction can justify
 further delegation. Grok 4.6 xhigh fast remains the execution model. See the
 [runtime and migration notes](plugins/cursourcing/docs/runtime.md).
 
+## Upgrading from Coding 0.6.x
+
+If you coordinate multiple repositories, install [Auto Agents](plugins/auto-agents/README.md)
+before upgrading Coding to 0.7.0. Change the two orchestration calls from
+`coding-engineer-skills:` to `auto-agents:`. The existing ledgers stay in place.
+For developer experience reviews, replace `plan-devex-review` with
+`devex-review`. The same skill now covers design and hands-on evaluation.
+
 ## Source maintenance
 
 CogineX 0.2.2 adds Cursor connection guidance on 2026-11-17. It retains the
@@ -99,7 +108,7 @@ prepared source versions do not imply a published or installed update.
 
 ## Compatibility
 
-Codex is the primary target. AMind FDE, AI Slide Templates, CogineX and the six role-based plugins also ship
+Codex is the primary target. Auto Agents, AMind FDE, AI Slide Templates, CogineX and the six role-based plugins also ship
 native Claude Code manifests that load the same skill folders.
 
 - Codex catalog: `.agents/plugins/marketplace.json`
@@ -149,7 +158,11 @@ plugins/design-engineer-skills/
 plugins/coding-engineer-skills/
   .codex-plugin/plugin.json            # Codex manifest
   .claude-plugin/plugin.json           # Claude Code manifest
-  skills/                              # 46 shared skills
+  skills/                              # 40 shared skills
+plugins/auto-agents/
+  .codex-plugin/plugin.json            # Codex manifest
+  .claude-plugin/plugin.json           # Claude Code manifest
+  skills/                              # 2 explicit coordination skills
 plugins/product-manager-skills/
   .codex-plugin/plugin.json            # Codex manifest
   .claude-plugin/plugin.json           # Claude Code manifest

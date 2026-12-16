@@ -1,5 +1,13 @@
 # Changelog
 
+## Coding Engineer Skills 0.7.0 and Auto Agents 0.1.0 — 2026-12-16
+
+- Retire `planmode-engineer`, `fix-ci` and `run-smoke-tests`. Ask the agent directly for engineering plan review, CI repair or a project smoke run.
+- Move `cogine-orchestrator` and `cogine-multirepo-worker` to [Auto Agents](plugins/auto-agents/README.md). Install it before upgrading Coding if you use either workflow. The prefix changes to `auto-agents:` and both ledger paths stay the same.
+- Merge `plan-devex-review` into `devex-review`. Review a design, try a working product or combine both perspectives without a required scorecard or report template.
+- Coding now includes 40 skills, with 13 explicit commands and 27 available for automatic invocation.
+- Product Manager 0.2.9 and Founder/CEO 0.1.6 remove handoffs to the retired engineering plan command. Update both alongside Coding if installed.
+
 ## Coding Engineer Skills 0.6.4 — 2026-12-16
 
 - Sync `file-pr` verification and attribution guidance while retaining updates to matching PRs.

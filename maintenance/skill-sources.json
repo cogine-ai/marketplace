@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "date": "2026-10-28",
+  "date": "2026-12-16",
   "scope": "Cogine sources, standalone mirrors and reviewed local overlays; official bundled and system plugins remain vendor-managed.",
   "role_bundle_default_authority": "plugins/<role-plugin>/skills; upstream pins and adaptations remain in each UPSTREAM.md and current lock.",
   "marketplace_plugin_sources": [
@@ -55,6 +55,26 @@
         "plugins/amind-fde/.claude-plugin/plugin.json"
       ],
       "distribution_rule": "Copy the complete skill from the pinned AMind commit and include its root LICENSE and NOTICE. Qualify the Codex default prompt with the plugin namespace. Update both manifests and the Claude catalog version together."
+    },
+    {
+      "name": "auto-agents",
+      "reviewed_on": "2026-12-16",
+      "authority": {
+        "kind": "external repository canonical workflows",
+        "repository": "https://github.com/cogine-ai/auto-agents",
+        "path": "skills",
+        "commit": "f99ccd0c265d124c3ca4e99bbbcf64e479b3d1bb"
+      },
+      "marketplace_consumer": "plugins/auto-agents",
+      "host_manifests": [
+        "plugins/auto-agents/.codex-plugin/plugin.json",
+        "plugins/auto-agents/.claude-plugin/plugin.json"
+      ],
+      "shared_host_entries": [
+        "plugins/auto-agents/skills/cogine-orchestrator/SKILL.md",
+        "plugins/auto-agents/skills/cogine-multirepo-worker/SKILL.md"
+      ],
+      "distribution_rule": "Sync only these two workflow bodies. Retain the explicit invocation metadata for each host and the separate ledger paths."
     }
   ],
   "power_authority": {
@@ -106,7 +126,7 @@
         ".codex/skills/founder-office-hours",
         ".agents/skills/founder-office-hours"
       ],
-      "runtime_files_byte_equal": true,
+      "runtime_files_byte_equal": false,
       "runtime_files": 2,
       "distribution_rule": "Edit the authority only; update retained consumer snapshots deliberately. Exact Codex path settings control duplicate discovery; shared host directories remain available."
     },
@@ -175,20 +195,6 @@
       "distribution_rule": "Edit the authority only; update retained consumer snapshots deliberately. Exact Codex path settings control duplicate discovery; shared host directories remain available."
     },
     {
-      "name": "plan-devex-review",
-      "authority": {
-        "kind": "marketplace maintained source",
-        "path": "plugins/coding-engineer-skills/skills/plan-devex-review"
-      },
-      "mirrors_relative_to_home": [
-        ".codex/skills/plan-devex-review",
-        ".agents/skills/plan-devex-review"
-      ],
-      "runtime_files_byte_equal": true,
-      "runtime_files": 2,
-      "distribution_rule": "Edit the authority only; update retained consumer snapshots deliberately. Exact Codex path settings control duplicate discovery; shared host directories remain available."
-    },
-    {
       "name": "planmode-ceo",
       "authority": {
         "kind": "repository canonical runtime",
@@ -200,20 +206,6 @@
       "mirrors_relative_to_home": [
         ".codex/skills/planmode_ceo",
         ".agents/skills/planmode_ceo"
-      ],
-      "runtime_files_byte_equal": true,
-      "runtime_files": 1,
-      "distribution_rule": "Edit the authority only; update retained consumer snapshots deliberately. Exact Codex path settings control duplicate discovery; shared host directories remain available."
-    },
-    {
-      "name": "planmode-engineer",
-      "authority": {
-        "kind": "marketplace maintained source",
-        "path": "plugins/coding-engineer-skills/skills/planmode-engineer"
-      },
-      "mirrors_relative_to_home": [
-        ".codex/skills/planmode_engineer",
-        ".agents/skills/planmode_engineer"
       ],
       "runtime_files_byte_equal": true,
       "runtime_files": 1,
@@ -455,7 +447,7 @@
       "authority": "plugins/product-manager-skills/skills/founder-office-hours",
       "consumer_alias": "plugins/founder-ceo-skills/skills/founder-office-hours",
       "shared_files": {
-        "SKILL.md": "919379ccf2411f4ac9d053ae2b7ddf846fc99a85f4a59cae41b84d76b84afee8"
+        "SKILL.md": "753a3c4d5e782c4fc6a0fb68f51846932d41107b0f2abfb1a9bb3ee31aaab189"
       },
       "whole_tree_equal": true,
       "preserve_distribution_metadata": [

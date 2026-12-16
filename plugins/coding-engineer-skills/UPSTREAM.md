@@ -1,5 +1,13 @@
 # Upstream sources
 
+## Coding 0.7.0 — 2026-12-16
+
+The Marketplace adaptation of `devex-review` combines design and hands-on
+review in one skill. It replaces the separate `plan-devex-review` entry.
+The two orchestration workflows now ship in [Auto Agents](../auto-agents/README.md).
+The original imports of `planmode-engineer`, `fix-ci` and `run-smoke-tests`
+are retired. Earlier import records below describe their original distributions.
+
 ## pstack — 2026-12-05
 
 The seven explicit skills come from [Lauren Tan’s pstack v0.15.51](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills).
@@ -160,7 +168,7 @@ of a supplied subject. This is an adaptation, not a byte-identical snapshot.
 
 ## Vercel React Best Practices — 1 skill
 
-- Source: Vercel Engineering agent skill snapshot
+- Source: [Vercel Engineering agent skill](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278/skills/react-best-practices) verified in the [October audit](UPSTREAM_SYNC_2026-10-08.json#L2529). The July snapshot did not record an upstream commit.
 - Skill: `vercel-react-best-practices`
 - Snapshot version: `1.0.0` with 70 rules
 - Snapshot date: 2026-07-22

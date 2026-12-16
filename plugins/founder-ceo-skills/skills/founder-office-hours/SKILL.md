@@ -58,7 +58,7 @@ Evidence questions are open-ended: ask what actually happened, without a fixed m
    - Call out what is likely overestimated and underestimated.
 
 6. Produce a founder handoff.
-   - Write the decision in a form that `backlog-ready-spec`, `planmode-ceo`, or `planmode-engineer` can consume.
+   - Write the decision in a form that `backlog-ready-spec` or `planmode-ceo` can consume.
    - If no direction is ready, output `VERDICT: NOT READY` and list the missing decisions.
 
 ## Founder Handoff Contract
@@ -113,7 +113,7 @@ Evidence that would change the recommendation:
 Next decision unlocked:
 
 ### Handoff To Planning
-Recommended next skill: `backlog-ready-spec` / `planmode-ceo` / `planmode-engineer`
+Recommended next skill: `backlog-ready-spec` / `planmode-ceo`
 Open questions:
 ```
 

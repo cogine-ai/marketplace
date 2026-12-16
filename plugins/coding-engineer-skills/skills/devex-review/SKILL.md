@@ -1,116 +1,49 @@
 ---
 name: devex-review
-description: Audit implemented APIs, CLIs, SDKs, MCP servers, plugins, docs, or onboarding for real developer friction.
+description: Review the developer experience of a proposed or working API, SDK, CLI, MCP server, plugin, developer tool, integration guide, or onboarding flow. Use for design feedback or hands-on evaluation of developer friction.
 ---
 
-# DevEx Review
+# Developer experience review
 
-Use this skill to test the implemented developer experience from the perspective of a new developer. This is a live audit, not a plan review.
+Take the perspective of a developer trying to get something done with this
+product. What would they reasonably know, and where does success depend on
+knowledge only the maintainers have? A sound implementation can still be
+difficult to discover, integrate, debug, or maintain.
 
-## Core Rule
+Use either perspective below or combine them when part of the design is live.
 
-Measure actual friction. Prefer running the quickstart, CLI help, examples, API requests, docs navigation, and error paths over judging intent from prose.
+## Reviewing a design
 
-## Scope
+Imagine the code a developer would write or the commands they would try.
+Can they predict the result from the names, types, defaults, and examples?
+Consider the most likely mistaken assumption and how the design could help
+them recognize and correct it.
 
-Use this for developer-facing products:
+A small example can expose a gap in a proposal. If a request times out after
+submission, how would the caller know whether it took effect or whether it
+is safe to retry? Suggest an observable way to check uncertain behavior
+once an implementation exists.
 
-- API onboarding and reference docs.
-- CLI install, help text, commands, flags, and errors.
-- SDK install/import/example flows.
-- MCP servers, plugins, agent skills, templates, or integration guides.
-- "Try the onboarding", "test the DX", "measure time to hello world", or "audit developer docs" requests.
+## Trying the product
 
-Do not use this for end-user web UX, landing-page copy alone, or implementation-plan review before anything exists. Use `plan-devex-review` for plan-stage API/CLI/docs design.
+Where feasible, start with the same documentation, permissions, and tools a
+new developer would have. Try a meaningful task and see what actually happens.
+Notice when you reach for the source code, a preconfigured environment, or an
+undocumented workaround. That moment can be the most useful finding.
 
-## Workflow
+Look beyond a successful quickstart. For example, can a developer recognize
+a failed operation from the CLI exit status, find a useful diagnostic without
+exposing credentials, and recover without repeating a side effect?
 
-1. Define the developer persona.
-   - First-time evaluator, integrating engineer, internal maintainer, API customer, plugin author, or open-source contributor.
-   - State what they already know, expect, and how much setup they tolerate.
+## Questions worth exploring
 
-2. Measure TTHW.
-   - TTHW means time to a credible first successful result.
-   - Count steps, commands, accounts, tokens, config files, and decision points.
-   - Note where a real developer would abandon.
+- How much setup stands between discovery and a first useful result?
+- What can developers find through help, autocomplete, types, or examples?
+- Which conventions from their ecosystem will they expect here?
+- What complexity could the product absorb for its callers?
+- Where does the example stop helping with a real integration?
+- How will callers debug, upgrade, or migrate an existing integration?
 
-3. Test the core path.
-   - Run without insider knowledge; record timing, evidence, confusion, and abandonment points.
-   - Discover.
-   - Install and configure.
-   - Reach Hello World or the first useful output.
-   - Complete the first real task.
-   - Debug and recover from failure.
-   - Upgrade or complete the next likely task.
-
-4. Test failure paths.
-   - Missing credential.
-   - Invalid input.
-   - Network/provider failure.
-   - Permission error.
-   - Version mismatch.
-   - Rate limit or quota issue if relevant.
-
-5. Score the experience.
-   - TTHW.
-   - Setup clarity.
-   - Error quality.
-   - Example correctness.
-   - API/CLI surface coherence.
-   - Troubleshooting path.
-   - Trust and production readiness.
-
-## Scorecard
-
-| Dimension | Score | Evidence |
-|---|---:|---|
-| Time to hello world | 0-10 | |
-| Setup clarity | 0-10 | |
-| Error quality | 0-10 | |
-| Examples and docs | 0-10 | |
-| API/CLI coherence | 0-10 | |
-| Troubleshooting | 0-10 | |
-| Production trust | 0-10 | |
-
-## Report Contract
-
-```markdown
-## Developer Experience Review
-
-### Target
-Product:
-Surface: API / CLI / SDK / docs / MCP / plugin / template
-Persona:
-
-### Summary
-Overall score: __/10
-TTHW measured:
-Status: Ready / Usable with friction / Not ready
-
-### Journey Tested
-- <journey>
-
-### Findings
-
-#### DX-001: <title>
-Severity:
-Evidence:
-Developer impact:
-Recommended fix:
-
-### Scorecard
-<table>
-
-### Not Tested
-- <area>
-
-### Recommended Next Step
-- <next step>
-```
-
-## Quality Bar
-
-- Distinguish tested behavior from inferred judgment.
-- Include exact commands, URLs, docs pages, or error text when available.
-- Do not optimize for aesthetic docs alone; measure whether a developer can succeed.
-- Call out boomerang gaps: where the intended plan says "easy" but the actual path is longer or unclear.
+Follow the questions that matter for this product. Explain where developers
+get stuck, what it costs them, and what change would help most. Distinguish
+what you observed from what you infer and what remains untested.

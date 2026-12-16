@@ -1,0 +1,17 @@
+{
+  "name": "auto-agents",
+  "version": "0.1.0",
+  "description": "Coordinate Cogine repository work manually with one worker per repository or a shared independent verification thread.",
+  "author": {
+    "name": "Cogine AI",
+    "url": "https://github.com/cogine-ai"
+  },
+  "homepage": "https://github.com/cogine-ai/marketplace/tree/main/plugins/auto-agents",
+  "repository": "https://github.com/cogine-ai/marketplace",
+  "license": "Apache-2.0",
+  "keywords": [
+    "orchestration",
+    "multi-repo",
+    "verification"
+  ]
+}
