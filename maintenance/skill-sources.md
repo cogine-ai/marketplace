@@ -10,6 +10,7 @@ the user home or OurSkills root describe this machine, not an installer.
 | Group | Edit authority | Consumer rule |
 |---|---|---|
 | Power Gates | `CoginePowerGates/cogine-power-gates`, main at `d95315b` | Copy runtime Markdown to Coding; preserve each host's agents metadata. Global copy remains disabled in Codex. |
+| Auto Agents | [cogine-ai/auto-agents](https://github.com/cogine-ai/auto-agents) | Sync the two workflows listed in the registry to `plugins/auto-agents`. Keep their explicit-only metadata and separate ledger paths. |
 | Other Cogine role skills | This repository's `plugins/<role>/skills` | Publish reviewed source, refresh the native catalog, install the desired version and verify hashes. Never edit an installed cache. |
 | AMind FDE | [AMind](https://github.com/lc708/AMind), under `skills/amind-fde` | Refresh the pinned skill, license and notice together. The packaged Codex prompt uses the plugin namespace. See the [update steps](../plugins/amind-fde/README.md#maintainer-updates). |
 | AI Slide Templates | External `cogine-ai/ai-slide-templates` workflow/templates; Marketplace plugin packaging | Pin the library commit and review workflow adaptations. Preserve existing skillset copies and local entries; no automatic disabling. |
@@ -67,6 +68,15 @@ agents metadata and historical upstream sync ledgers remain unchanged.
 
 `setup-matt-pocock-skills` was part of the original transition and is retired
 from the Marketplace bundle. Its standalone entry remains installer-managed.
+
+## Coding 0.7.0 — 2026-12-16
+
+`planmode-engineer`, `fix-ci` and `run-smoke-tests` are retired from Coding.
+The design perspective from `plan-devex-review` now lives in `devex-review`.
+Standalone copies and original installer records remain outside this transition.
+The [Auto Agents migration](../plugins/auto-agents/README.md)
+preserves the two manual workflows. The Founder package uses its own
+`planmode-ceo` handoff options. Its standalone source remains separate.
 
 ## Good Offence — 2026-10-28
 

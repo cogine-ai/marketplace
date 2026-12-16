@@ -29,6 +29,18 @@
       "category": "Developer Tools"
     },
     {
+      "name": "auto-agents",
+      "source": {
+        "source": "local",
+        "path": "./plugins/auto-agents"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "product-manager-skills",
       "source": {
         "source": "local",

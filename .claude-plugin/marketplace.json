@@ -23,15 +23,22 @@
     {
       "name": "coding-engineer-skills",
       "source": "./plugins/coding-engineer-skills",
-      "description": "Forty-six focused engineering skills for specs, coding, architecture, isolated worktrees, review, security, CI, and orchestration.",
-      "version": "0.6.4",
+      "description": "Forty focused engineering skills for planning, implementation, architecture, review, testing, and PR delivery.",
+      "version": "0.7.0",
+      "category": "development"
+    },
+    {
+      "name": "auto-agents",
+      "source": "./plugins/auto-agents",
+      "description": "Coordinate Cogine repository work manually with one worker per repository or a shared independent verification thread.",
+      "version": "0.1.0",
       "category": "development"
     },
     {
       "name": "product-manager-skills",
       "source": "./plugins/product-manager-skills",
       "description": "Seventeen focused product-management skills for strategy, product judgment, discovery, research, design, architecture diagrams, UX audits, planning, and delivery handoff.",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "category": "productivity"
     },
     {
@@ -52,7 +59,7 @@
       "name": "founder-ceo-skills",
       "source": "./plugins/founder-ceo-skills",
       "description": "Seventeen focused founder and CEO skills for product-market fit, strategy, decisions, planning, architecture diagrams, organization, finance, fundraising, and board communication.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "productivity"
     },
     {

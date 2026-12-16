@@ -39,7 +39,7 @@ stakeholder communication.
 
 ## Design Choices
 
-- `planmode-ceo` is copied unchanged.
+- `planmode-ceo` includes the Marketplace handoff options for planning and implementation.
 - `ceo-advisor` is reserved for an explicit request for “CEO 综合建议” or
   another broad, cross-domain CEO review; specialized skills handle narrower
   questions.

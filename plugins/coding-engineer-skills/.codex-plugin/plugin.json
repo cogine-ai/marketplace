@@ -1,7 +1,7 @@
 {
   "name": "coding-engineer-skills",
-  "version": "0.6.4",
-  "description": "Forty-six focused engineering skills for planning, implementation, architecture, review, CI, and orchestration.",
+  "version": "0.7.0",
+  "description": "Forty focused engineering skills for planning, implementation, architecture, review, testing, and PR delivery.",
   "author": {
     "name": "Cogine AI",
     "url": "https://github.com/cogine-ai"
@@ -16,14 +16,13 @@
     "code-review",
     "debugging",
     "ci",
-    "worktrees",
-    "orchestration"
+    "worktrees"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Coding Engineer Skills",
     "shortDescription": "A focused software-engineering toolkit for Cogine.",
-    "longDescription": "Forty-six curated skills for moving from PRD or conversation to implementation, domain and deep-module design, isolated worktrees, frontend and React work, debugging, testing, independent review, security, Git and CI delivery, and Cogine multi-repository orchestration. Sixteen commands require explicit invocation. Models can invoke the other thirty skills. The full Superpowers workflow pack remains excluded.",
+    "longDescription": "Forty skills cover specs, implementation, domain modeling, isolated worktrees, frontend development, debugging, testing, independent review, security, and PR delivery. Thirteen commands require explicit invocation. Models can invoke the other twenty-seven skills.",
     "developerName": "Cogine AI",
     "category": "Developer Tools",
     "capabilities": [
@@ -31,8 +30,7 @@
       "Read",
       "Write",
       "Testing",
-      "Code review",
-      "Orchestration"
+      "Code review"
     ],
     "websiteURL": "https://github.com/cogine-ai/marketplace",
     "defaultPrompt": [

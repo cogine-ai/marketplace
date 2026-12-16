@@ -438,7 +438,7 @@ Always produce a durable review artifact in the final response. It must include:
 - Accepted scope: what should be validated or built at the authorized next step.
 - Deferred scope: what should not be built now and why.
 - Risks that may bite later: concrete failure or market risks, not generic warnings.
-- Recommended next step: validation experiment, `backlog-ready-spec`, `planmode-engineer`, authorized implementation, or no-go.
+- Recommended next step: validation experiment, `backlog-ready-spec`, engineering review, authorized implementation, or no-go.
 
 Define the verdict relative to the reviewed artifact and named next step. `READY` means the consequential choices and required evidence for that step are settled; `READY WITH RISKS` carries explicit assumptions, conditions and missing validation; `NOT READY` has a blocking evidence or decision gap; `RETHINK` challenges the premise or direction. For implementation-ready review, `READY` additionally requires that coding can proceed without new founder-level decisions. Strategy approval or a completed prioritization review does not establish implementation or production readiness.
 

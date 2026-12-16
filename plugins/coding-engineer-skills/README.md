@@ -3,7 +3,12 @@
 Coding Engineer Skills is a deliberately curated engineering toolkit for
 Codex and Claude Code. It favors Cogine's own workflows and lightweight
 engineering skills. It does not bundle the full `superpowers` workflow pack.
-The plugin contains 46 skills.
+The plugin contains 40 skills.
+
+Starting with 0.7.0, cross-repository coordination is available separately in
+[Auto Agents](../auto-agents/README.md). Install it before upgrading if you use
+either coordination command. For CI fixes, smoke tests or engineering plan
+reviews, ask the agent directly and use the target project's own instructions.
 
 ## Included skills
 
@@ -24,13 +29,7 @@ Each can be invoked independently.
 - `to-spec`
 - `to-tickets`
 
-### Orchestration — 3
-
-- `cogine-orchestrator`
-- `cogine-multirepo-worker`
-- `cogine-power-gates`
-
-### Architecture, domain, debugging, and testing — 9
+### Architecture, domain, debugging, and testing — 8
 
 - `codebase-design`
 - `domain-modeling`
@@ -40,7 +39,6 @@ Each can be invoked independently.
 - `diagnosing-bugs`
 - `tdd`
 - `project-verification`
-- `run-smoke-tests`
 
 Use `diagnosing-bugs` with a reproducible failure or a captured incident.
 Use `project-verification` to create a repository-local acceptance skill or to
@@ -52,7 +50,7 @@ check its feature map and repair stale recipes against the running app.
 - `vercel-react-best-practices`
 - `shadcn`
 
-### Review, security, and developer experience — 10
+### Review, security, and developer experience — 9
 
 - `code-review`
 - `sol-loop`
@@ -62,13 +60,14 @@ check its feature map and repair stale recipes against the running app.
 - `ai-app-security-audit`
 - `security-best-practices`
 - `devex-review`
-- `plan-devex-review`
-- `planmode-engineer`
+- `cogine-power-gates`
 
-### Git, CI, worktrees, and shipping — 11
+Use `devex-review` to reason through a proposed developer journey, try a
+working integration, or compare them when a design is partly implemented.
+
+### Git, CI, worktrees, and shipping — 10
 
 - `worktree-management`
-- `fix-ci`
 - `review-and-ship`
 - `modernize`
 - `takeover`
@@ -119,8 +118,8 @@ Its [index](skills/engineering-principles/SKILL.md) links all 24 rules.
 - Some skills need local tools or services for their full workflow, such as
   GitHub CLI, Playwright, or a browser-capable host. Their instructions retain
   their own capability checks and fallbacks.
-- Sixteen workflow commands are explicit-only in both hosts. The remaining
-  thirty skills are model-invokable. Full skill bodies are loaded only
+- Thirteen workflow commands are explicit-only in both hosts. The remaining
+  twenty-seven skills are model-invokable. Full skill bodies are loaded only
   when invoked.
 - Local cross-skill calls use the full `coding-engineer-skills:<skill>`
   identity. The unmodified tstack skills keep their upstream references.
