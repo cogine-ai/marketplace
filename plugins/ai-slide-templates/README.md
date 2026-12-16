@@ -1,8 +1,8 @@
 # AI Slide Templates
 
-Turn real content into a finished HTML presentation using 87 distinct slide
-systems. The skill can shape raw notes into an outline, recommend suitable
-templates, show cover previews, adapt a complete deck, and check it in a browser.
+Turn real content into a finished HTML presentation using 93 templates
+with 1,424 demo slides. The skill can shape raw notes into an outline, recommend
+templates, preview covers, adapt a deck, and check it in a browser.
 
 ## Install
 
@@ -33,8 +33,8 @@ Node.js 22+, Git, network access for the first library download, and an agent
 with filesystem and browser access. No API key, account or MCP service is needed.
 The agent runs the bundled setup helper; the user does not need to clone a repo.
 
-The plugin contains the skill and setup helper. The roughly 217 MiB template
-library is downloaded separately at the exact commit in `library.json` into
+The plugin contains the skill and setup helper. The template library is
+downloaded separately at the exact commit in `library.json` into
 `~/.cache/cogine-ai/ai-slide-templates/<commit>/`. Later tasks verify and reuse
 that local version without fetching updates. Some older templates load remote
 fonts or media, and some video layouts link to online playback; cached
@@ -57,10 +57,11 @@ The plugin and library cache are source material, not working output folders.
 
 ## Deliverable
 
-Version 0.1.1 produces browser-openable HTML, with editable text and layout.
-Native PowerPoint (`.pptx`) export is outside this version. Browser verification
-checks the actual finished deck; if browser access is unavailable, the agent
-must state that verification was not performed.
+Version 0.1.2 produces browser-openable HTML, with editable text and layout.
+Native PowerPoint (`.pptx`) export is outside this version. The skill guides edits
+to chart inputs and speaker notes. It checks the output deck for overflow, font
+fallback, navigation and interactive controls. The agent should report any
+checks it could not run.
 
 The plugin's original code and instructions are MIT. Templates, fonts, images
 and source designs retain their own notices and applicable terms. The library's
@@ -77,4 +78,4 @@ node --test plugins/ai-slide-templates/scripts/*.test.mjs
 claude plugin validate plugins/ai-slide-templates --strict
 ```
 
-See [VALIDATION.md](VALIDATION.md) for the 0.1.1 acceptance scope.
+See [VALIDATION.md](VALIDATION.md) for the 0.1.2 acceptance scope.

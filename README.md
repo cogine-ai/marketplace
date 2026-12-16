@@ -36,7 +36,7 @@ Adding the Marketplace registers its catalog; it does not install every plugin.
 | `sales-skills` | 12 | Founder-led selling, first customers, prospecting, outreach, calls, enablement, enterprise accounts, pipeline review, and PLG sales integration. |
 | `founder-ceo-skills` | 17 | Founder judgment, product-market fit, strategy, decisions, planning, architecture diagrams, organization, finance, fundraising, and board communication. |
 | [`amind-fde`](plugins/amind-fde/README.md) | 1 | Use Anthropic field reports and interviews for customer discovery, enterprise AI pilots, go-live decisions and handoff. Codex and Claude Code. |
-| [`ai-slide-templates`](plugins/ai-slide-templates/README.md) | 1 | Create HTML presentations from 87 templates, with outline preparation, visual previews and browser verification. Codex and Claude Code. |
+| [`ai-slide-templates`](plugins/ai-slide-templates/README.md) | 1 | Create HTML presentations from 93 templates, with outline preparation, visual previews and browser verification. Codex and Claude Code. |
 | [`cursourcing`](https://github.com/cogine-ai/cursourcing) | 1 | **Your Codex just hired Cursor.** Cursor delivers the first complete result; Codex takes over acceptance and local corrections. Codex only. |
 
 The Codex catalog contains ten plugins. Nine are also available in Claude Code, including AMind FDE.

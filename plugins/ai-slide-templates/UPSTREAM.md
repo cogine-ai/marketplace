@@ -1,22 +1,19 @@
 # Distribution source
 
-- Canonical workflow/templates: https://github.com/cogine-ai/ai-slide-templates
-- Reviewed commit: `7d0f48d6a37af48856e6143c70cdbc1b88d4e91a`
-- Upstream skill: `skills/ai-slide-templates/SKILL.md`
-- Plugin version: `0.1.1`
-- Library selection: `library.json` (87 templates, 1,334 demo slides)
+- [AI Slide Templates](https://github.com/cogine-ai/ai-slide-templates) maintains the workflow and templates.
+- The library is pinned to `32b854e6b09d49d085d2078b66e9d6b2c22996ad`.
+- The packaged workflow follows [the upstream skill](https://github.com/cogine-ai/ai-slide-templates/blob/161bcf34d344303d0df22c6426c2c8d8054049ed/skills/ai-slide-templates/SKILL.md).
+- Version `0.1.2` selects 93 templates and 1,424 demo slides through `library.json`.
 
-This is a lightweight consumer package. Templates and their notices are fetched
-from the pinned source rather than copied into the Marketplace. The MIT LICENSE
-is copied from that source. No upstream release or tag is implied.
+The workflow revision changes only `SKILL.md`. The setup helper downloads the
+templates and notices from the merged library commit. The plugin includes a
+copy of the upstream MIT license.
 
-The packaged skill retains upstream selection, outline, layout-slot,
-content-limit, design-system, preview and verification behavior. Marketplace
-adaptations replace manual cloning with the pinned setup helper, keep output and
-browser dependencies out of the plugin/cache, describe HTML/PPTX scope, direct
-visual validation to the output deck, and namespace the Codex default prompt.
-The upstream AGENTS.md governs deck construction at this pinned revision; the
-plugin governs library preparation. No runtime tracking of main is performed.
+The packaged skill retains the upstream selection, outline, layout, data editing,
+attribution and verification instructions. Marketplace adapts repository setup,
+keeps previews and browser dependencies outside the cache, and namespaces the
+Codex default prompt. The pinned library's `AGENTS.md` governs deck construction.
+The plugin uses `library.json` to select a fixed revision at runtime.
 
 For updates, change canonical presentation behavior upstream first. Review the
 new source commit, deliberately refresh the packaged skill and library.json,
