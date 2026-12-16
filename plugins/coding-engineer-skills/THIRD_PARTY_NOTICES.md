@@ -28,15 +28,16 @@ The skills are `code-review`, `codebase-design`, `diagnosing-bugs`,
 
 ## Theo Browne
 
-`modernize`, `takeover`, `leaving-pr-comments`, `sol-loop`, and `full-send`
-are copied from
-[t3dotgg/tstack at 11e37a7](https://github.com/t3dotgg/tstack/tree/11e37a74d0a6868c121cd0910ab2b3bd9873b92a).
-Their `SKILL.md` files are unmodified. `council` comes from the same revision
-with local guidance for invoking Claude Opus through Cursor or Antigravity
-and using Grok as a fallback reviewer.
-`full-stop` retains the upstream body and uses explicit invocation on both
-hosts. The `file-pr` and `babysit-pr` entry points are local adaptations of
-the same workflows.
+`full-send`, `full-stop`, `sol-loop`, `leaving-pr-comments`, `modernize`, and
+`takeover` use the unmodified workflows from
+[t3dotgg/tstack at b4260d8](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills).
+From the same revision, `council` adds Claude Opus access through Cursor or
+Antigravity, Grok fallback, and score attribution. `catch-up` adapts the
+workflow to existing task permissions and namespaced skill calls.
+`babysit-pr` and its `pr-wait` script adapt the same revision to wait for
+CodeRabbit reviews where configured. `file-pr` adds one instruction to update
+a matching PR instead of creating a duplicate.
+
 The MIT copyright and license text is retained in `LICENSES/MIT-Theo-Browne.txt`.
 
 ## Anthropic
