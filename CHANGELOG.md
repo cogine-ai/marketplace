@@ -1,5 +1,10 @@
 # Changelog
 
+## AI Slide Templates 0.1.2 — 2026-12-16
+
+- Add six templates for product roadmaps, scroll exhibitions, developer launches, investment reviews, book fairs and design pitches. The library now has 93 templates and 1,424 demo slides.
+- Keep charts, model inputs and speaker notes in sync during edits. Check the finished deck for font fallback, navigation and touch controls.
+
 ## AMind FDE 0.1.0 — 2026-12-10
 
 - Add one enterprise field engineering skill for Codex and Claude Code. The release includes 22 sources, 45 traceable claims, eight delivery worksheets and an offline pilot cost calculator.

@@ -26,12 +26,12 @@
     },
     {
       "name": "ai-slide-templates",
-      "reviewed_on": "2026-11-19",
+      "reviewed_on": "2026-12-16",
       "authority": {
         "kind": "external repository canonical workflow and templates",
         "repository": "https://github.com/cogine-ai/ai-slide-templates",
         "path": "skills/ai-slide-templates",
-        "commit": "7d0f48d6a37af48856e6143c70cdbc1b88d4e91a"
+        "commit": "161bcf34d344303d0df22c6426c2c8d8054049ed"
       },
       "marketplace_consumer": "plugins/ai-slide-templates",
       "host_manifests": [
