@@ -1,23 +1,60 @@
 ---
 name: file-pr
-description: File or update a GitHub PR for a prepared branch when requested, including as part of takeover.
+description: File a concise pull request. Use when the user asks to file, open, or create a PR.
 ---
 
 # File PR
 
-Use when publishing an already prepared change is part of the user's request.
+Before filing, check whether a PR for this branch already exists. Review the
+diff locally against the base branch (usually `origin/main`) to make sure its
+contents match the goal.
+If a matching PR already exists, update it instead of creating a duplicate.
 
-1. Confirm the intended head repository, branch, and base, and inspect the
-   branch diff. Push the prepared branch if needed and authorized. Find any
-   open PR for that head and base and update it instead of creating a duplicate.
-   If the same head has an open PR against a different base, confirm which PR
-   the user wants before opening another.
-2. Follow the repository's title and template conventions. Start the body with
-   the problem or previous behavior, then describe the change and summarize
-   verification. Follow the user's request and repository conventions for draft
-   status and model attribution. Use only verified model or host names.
-3. Create or update the PR with `gh`. If `gh pr create` hits a GraphQL rate
-   limit, check for the matching PR via REST before retrying. If it is absent,
-   use `gh api --method POST repos/<owner>/<repo>/pulls` with the resolved
-   head and base, title, draft status, and `-F body=@<file>`.
-4. Return the PR URL to the caller.
+PR titles usually become commit messages, so follow the repository's title
+conventions. Look at recently merged PRs and Git history for examples. Prefer a
+concise, human-readable title that explains why the change matters:
+
+BAD
+
+> ❌ perf(server): negotiate permessage-deflate on the websocket
+
+GOOD
+
+> ✅ perf(server): cut websocket frame size by 70%+ with gzipping
+
+Open the description with a simple explanation of the problem based on the
+user's original prompt, then briefly explain the solution. Do not lead with an
+implementation inventory:
+
+BAD
+
+> ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). New threads inherit only the project from context; branch, worktree, and env mode always come from the configured defaults. Deleted buildContextualThreadOptions, startNewThreadInProjectFromContext, and the v1 sidebar's seed-context machinery.
+
+GOOD
+
+> ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
+
+Include a brief Verification section stating how you proved the change (repro
+command output, temporary test run before cleanup, scenario run, or
+before/after captures). When no permanent test cleared the repo's bar, write
+`Tests kept: none` and show the proof instead.
+
+End the description with the model name and harness that made the changes, for
+example `Created with <model> in <harness>.` Include subagent models that wrote
+part of the change. Use the human-readable model name reported by the harness,
+runtime info, or model catalog rather than a raw slug. Treat models reported by
+the harness as public by default; do not omit or replace a known model name
+because it is newer than your training cutoff or unfamiliar. Use the harness
+name alone only when the harness does not expose a model identity, and never
+substitute another model's name.
+
+Before submission, check the title, description, quotes, and attachments for
+secrets and private details.
+
+Open a real PR rather than a draft so review bots run. If `gh pr create` fails
+because the GraphQL rate limit is used up, open it through REST with
+`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
+to babysit it, continue with the `babysit-pr` skill.
+
+Do not post a follow-up PR comment unless it serves the user's request. When a
+comment is needed, use the `leaving-pr-comments` skill.

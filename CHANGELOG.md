@@ -1,5 +1,14 @@
 # Changelog
 
+## Coding Engineer Skills 0.6.4 — 2026-12-16
+
+- Sync `file-pr` verification and attribution guidance while retaining updates to matching PRs.
+- Sync model attribution in `leaving-pr-comments` and simplify the `modernize` workflow for older PRs.
+- Sync `babysit-pr` and include the upstream `pr-wait` watcher with CodeRabbit review support.
+- Add `catch-up` to reassess old tasks and recommend whether to continue or drop them.
+- Sync `council` and `sol-loop` review guidance, including target scores for `council`.
+- Sync `full-send` and `full-stop` delivery workflows. The phrase “full stop” can now trigger the skill, including at the end of a sentence. User pushback moves an open PR to draft with a WIP title.
+
 ## AI Slide Templates 0.1.2 — 2026-12-16
 
 - Add six templates for product roadmaps, scroll exhibitions, developer launches, investment reviews, book fairs and design pitches. The library now has 93 templates and 1,424 demo slides.

@@ -24,7 +24,6 @@ USER_ONLY = {
     "bro",
     "cogine-multirepo-worker",
     "cogine-orchestrator",
-    "full-stop",
     "improve-codebase-architecture",
     "in-your-own-words",
     "local-ultra-review",
@@ -42,6 +41,7 @@ MODEL_INVOKED = {
     "ai-app-security-audit",
     "babysit-pr",
     "backlog-ready-spec",
+    "catch-up",
     "code-review",
     "codebase-design",
     "cogine-power-gates",
@@ -54,6 +54,7 @@ MODEL_INVOKED = {
     "fix-ci",
     "frontend-design",
     "full-send",
+    "full-stop",
     "good-offence",
     "grilling",
     "leaving-pr-comments",
@@ -82,7 +83,7 @@ CURRENT_MATT_IMPORTS = {
 }
 
 REQUIRED_SKILL_REFERENCES = {
-    "babysit-pr": {"leaving-pr-comments"},
+    "catch-up": {"leaving-pr-comments", "modernize"},
     "tdd": {"codebase-design"},
     "improve-codebase-architecture": {
         "codebase-design",
@@ -101,10 +102,10 @@ def load_frontmatter(path: Path):
 
 
 class BundleContractTests(unittest.TestCase):
-    def test_inventory_is_exactly_the_approved_45_skills(self):
+    def test_inventory_is_exactly_the_approved_46_skills(self):
         actual = {path.name for path in SKILLS_ROOT.iterdir() if path.is_dir()}
         self.assertEqual(USER_ONLY | MODEL_INVOKED, actual)
-        self.assertEqual(45, len(actual))
+        self.assertEqual(46, len(actual))
 
     def test_engineering_principles_resolves_all_named_references(self):
         root = SKILLS_ROOT / "engineering-principles"
@@ -192,7 +193,7 @@ class BundleContractTests(unittest.TestCase):
         readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
         listed = set(re.findall(r"^- `([a-z0-9-]+)`$", readme, re.MULTILINE))
         self.assertEqual(USER_ONLY | MODEL_INVOKED, listed)
-        self.assertIn("45 skill", readme)
+        self.assertIn("46 skill", readme)
         for manifest_path in [
             PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
             PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
@@ -203,7 +204,7 @@ class BundleContractTests(unittest.TestCase):
                 json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text())["version"],
                 manifest["version"],
             )
-            self.assertIn("Forty-five focused", manifest["description"])
+            self.assertIn("Forty-six focused", manifest["description"])
 
     def test_host_specific_update_instructions_verify_the_installed_version(self):
         readme = (PLUGIN_ROOT.parents[1] / "README.md").read_text(encoding="utf-8")

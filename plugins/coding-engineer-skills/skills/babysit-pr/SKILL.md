@@ -1,32 +1,49 @@
 ---
 name: babysit-pr
-description: Follow a GitHub PR through CI and review to a requested outcome, including as part of takeover.
+description: Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.
 ---
 
 # Babysit PR
 
-Use when following an existing PR is part of the user's request. Default to
-following through required checks and review, then report any remaining
-approval. Fix, push, post replies, resolve threads, or merge within the
-user's authorization for those actions.
+## Waiting
 
-1. Resolve the live PR, head SHA, and base. Read existing checks and review
-   feedback before waiting. Use `gh pr view` for review and merge state and
-   `gh pr checks` for PR checks. Use `--required` for reported required
-   checks and verify the repository rules if an expected check is missing.
-2. Follow CodeRabbit as the primary automated reviewer where used. Include QA,
-   human reviews, and other bots as configured or requested. Use the repository
-   rules and the user's request to determine what must finish. Keep optional
-   results separate and distinguish pending, failed, and completed reviews.
-3. Verify each actionable finding against the current code. Focus authorized
-   fixes on real issues, test before pushing, and use
-   `coding-engineer-skills:leaving-pr-comments` for any authorized reply.
-   Preserve the context of existing review threads.
-4. Follow the PR in the current task using one watcher. For reported pending
-   required checks, use `gh pr checks --required --watch --fail-fast`.
-   Refresh the live PR periodically when waiting for review. Re-read reviews
-   and checks after each push and whenever the head or relevant base changes.
-5. Stop when the requested outcome is reached, the PR closes, or a decision
-   outside the granted scope is needed. Report CI, review, and any remaining
-   approval separately. Check GitHub's live review decision and merge state
-   before saying a PR is ready.
+Never write your own polling or `sleep` loop. Use one watcher per PR:
+
+- **In T3 Code:** Handle current checks and comments first, then call
+  `watch_pull_request` and end your turn. Call `unwatch_pull_request` before
+  handing off, blocking, or asking the user a question.
+- **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
+  from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
+  input).
+
+If a wake needs no action, end your turn silently (never post "still waiting").
+If watching fails on GitHub rate limits, check
+`gh api rate_limit --jq .resources.graphql` and use REST endpoints
+(`gh api repos/<owner>/<repo>/pulls/<n>` and `.../commits/<sha>/check-runs`)
+when GraphQL is low.
+
+## Reviews and CI
+
+- Act only on checks and comments newer than the latest push. Verify every bot
+  finding against the code before changing anything, and separate real breaks
+  from CI flakes.
+- Read `.macroscope/check-run-agents/*.md` if present before replying to
+  Macroscope findings.
+- Where CodeRabbit is configured, wait for its review on the latest head
+  before declaring the PR ready or merging. Fix real bugs it catches.
+- Dismiss false positives or low-value asks with a written reason and resolve
+  the thread (`leaving-pr-comments`).
+- Keep the PR small: prove each fix, keep a permanent test only if it clears
+  the repo's testing bar, and prefer deleting or narrowing code. If review
+  fixes start growing the PR meaningfully, stop immediately and check with the
+  user.
+
+## Base branch and merge
+
+- Run `git fetch` and check `main` before calling the PR ready or merging
+  (`watch_pull_request` alerts on conflicts, not `BEHIND`). Rebase if `BEHIND`,
+  `DIRTY`, or if new base commits touch this PR's files.
+- If another PR makes this one obsolete, unwatch, report it, and ask before
+  closing unless closure was authorized.
+- Merge only if explicitly requested; otherwise unwatch and report that the PR
+  is ready.
