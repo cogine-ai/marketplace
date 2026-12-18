@@ -32,8 +32,10 @@ The skills are `code-review`, `codebase-design`, `diagnosing-bugs`,
 `takeover` use the unmodified workflows from
 [t3dotgg/tstack at b4260d8](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills).
 From the same revision, `council` adds Claude Opus access through Cursor or
-Antigravity, Grok fallback, and score attribution. `catch-up` adapts the
-workflow to existing task permissions and namespaced skill calls.
+Antigravity, Grok fallback, and score attribution. It also requests each
+provider's latest flagship by default and uses `GPT` in both examples.
+`catch-up` adapts the workflow to existing task permissions and namespaced
+skill calls.
 `babysit-pr` and its `pr-wait` script adapt the same revision to wait for
 CodeRabbit reviews where configured. `file-pr` adds one instruction to update
 a matching PR instead of creating a duplicate.

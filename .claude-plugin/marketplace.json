@@ -24,7 +24,7 @@
       "name": "coding-engineer-skills",
       "source": "./plugins/coding-engineer-skills",
       "description": "Forty focused engineering skills for planning, implementation, architecture, review, testing, and PR delivery.",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "category": "development"
     },
     {
