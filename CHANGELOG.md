@@ -1,5 +1,9 @@
 # Changelog
 
+## Coding Engineer Skills 0.7.1 — 2026-12-19
+
+- `council` now asks for each provider's latest flagship unless you name the reviewers. Both the instructions and the score table use `GPT` in the examples.
+
 ## Coding Engineer Skills 0.7.0 and Auto Agents 0.1.0 — 2026-12-16
 
 - Retire `planmode-engineer`, `fix-ci` and `run-smoke-tests`. Ask the agent directly for engineering plan review, CI repair or a project smoke run.

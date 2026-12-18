@@ -8,9 +8,9 @@ description: Trigger this if the user says 'council'.
 Before auditing, address outstanding PR comments, fix known issues, and run
 checks (skip fixes to code being replaced).
 
-Run three read-only delegates in parallel (one flagship model from each of
-three different providers at high reasoning effort, such as Claude Opus, GPT
-Sol, and Gemini Pro, or whichever models the user names).
+Run three read-only delegates in parallel (the latest flagship model from each of
+three different providers at high reasoning effort, such as Claude Opus, GPT,
+and Gemini Pro, or whichever models the user names).
 
 Claude Opus can also be invoked through Cursor or Antigravity. If none of
 the available routes can run Claude Opus, use Grok from xAI in its place
@@ -45,7 +45,7 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
+| GPT | 8/10 | 10/10 |
 | Gemini Pro | 7/10 | 9/10 |
 ```
 
