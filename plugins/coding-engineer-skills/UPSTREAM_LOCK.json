@@ -58,39 +58,37 @@
         }
       }
     },
-    "codebase-design": {
+    "architect": {
       "upstream_path": "skills/engineering/codebase-design",
       "source_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "status": "reviewed-current-source",
-      "adaptations": [],
+      "adaptations": [
+        "Retain the three Matt Pocock design documents as references under architect. The entry point and host metadata have separate local provenance.",
+        "deep-modules.md: remove standalone skill metadata and resolve links within references.",
+        "deepening.md: link the shared vocabulary and retain unique test coverage.",
+        "design-it-twice.md: resolve local links, support single-agent comparison and verify the deciding assumption."
+      ],
       "files": {
-        "DEEPENING.md": {
+        "references/deepening.md": {
           "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
           "source_path": "skills/engineering/codebase-design/DEEPENING.md",
           "upstream_sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
-          "local_sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
-          "mapping": "byte-identical"
+          "local_sha256": "4259bfca4493a32dbad2ba7520cec66aad29db2ae03c31c029681d30f3dee653",
+          "mapping": "adapted"
         },
-        "DESIGN-IT-TWICE.md": {
+        "references/design-it-twice.md": {
           "source_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
           "source_path": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
           "upstream_sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
-          "local_sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
-          "mapping": "byte-identical"
+          "local_sha256": "e7702b15ee8f1961a58a3d85026122e5fa155b24f66757dad7c6b9708393fb18",
+          "mapping": "adapted"
         },
-        "SKILL.md": {
+        "references/deep-modules.md": {
           "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
           "source_path": "skills/engineering/codebase-design/SKILL.md",
           "upstream_sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
-          "local_sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
-          "mapping": "byte-identical"
-        },
-        "agents/openai.yaml": {
-          "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
-          "source_path": "skills/engineering/codebase-design/agents/openai.yaml",
-          "upstream_sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
-          "local_sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
-          "mapping": "byte-identical"
+          "local_sha256": "7ae2b12b01dbb03d427bd3b545265f53ecae2bd14c42bef3b09ddae26605face",
+          "mapping": "adapted"
         }
       }
     },
@@ -193,9 +191,9 @@
       "source_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "status": "reviewed-current-source",
       "adaptations": [
-        "SKILL.md: qualify codebase-design, grilling, and domain-modeling with the local plugin namespace",
+        "SKILL.md: use the architect references for the glossary and Design It Twice. Keep namespaced grilling and domain-modeling calls.",
         "SKILL.md: resolve multi-context domain paths and use secure unique temporary report files",
-        "HTML-REPORT.md: qualify codebase-design glossary references with the local plugin namespace",
+        "HTML-REPORT.md: link to the shared deep-module glossary in architect.",
         "HTML-REPORT.md: state CDN requirements, HTML-escape repository data, and use Mermaid strict mode",
         "SKILL.md: all glossary writes use the resolved active path, including legacy CONTEXT.md",
         "2026-10-08 source unification: migrate validated standalone domain-policy priority, legacy paths and write-only ambiguity handling into the packaged maintenance source; preserve host and tracker adaptations"
@@ -205,14 +203,14 @@
           "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
           "source_path": "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
           "upstream_sha256": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528",
-          "local_sha256": "c1f0343bfdaee8711be2357dbcb528438dd309407b413edbb517206dc5e6d5c3",
+          "local_sha256": "1249489ad6377144f202f2ec0af0d088a2cdfe7a0135d0aa6dd87c34f1534c98",
           "mapping": "adapted"
         },
         "SKILL.md": {
           "source_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
           "source_path": "skills/engineering/improve-codebase-architecture/SKILL.md",
           "upstream_sha256": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6",
-          "local_sha256": "6c29df234e32e784a37b0fd0a7ee7767805c6671b6ad4a2e6a43bcb995191356",
+          "local_sha256": "e6ac3412a78b24c002638d4b606a4cdd372f9e31b12328959a750bcf801f6209",
           "mapping": "adapted"
         },
         "agents/openai.yaml": {
@@ -229,7 +227,7 @@
       "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
       "status": "reviewed-current-source",
       "adaptations": [
-        "SKILL.md: qualify codebase-design and code-review with the local plugin namespace",
+        "SKILL.md: consult only the architect glossary for seam definitions and retain the namespaced code-review call.",
         "SKILL.md: preserve approved seam choices while adding raw catches/misses guidance",
         "SKILL.md: consume configured or active legacy glossary/map and preserve selected-context ADR reads"
       ],
@@ -238,7 +236,7 @@
           "source_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
           "source_path": "skills/engineering/tdd/SKILL.md",
           "upstream_sha256": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
-          "local_sha256": "d62fb317b45ca78844cf4774dcbf3aa42bca26f53b1dbdb62afb68d3c316b133",
+          "local_sha256": "9fa431524719d333857ca0a849c9b0164a628c39c377bb4dcd28ee30d578ac57",
           "mapping": "adapted",
           "raw_source_regions": [
             {

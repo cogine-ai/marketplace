@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architect"
+  short_description: "Compare designs and choose a module interface"
+  default_prompt: "Use $architect to compare two designs for this change and explain which one fits our constraints."

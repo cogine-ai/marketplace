@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prior Art"
+  short_description: "Check proven solutions before building or shipping"
+  default_prompt: "Use $prior-art to find proven solutions, check what we can reuse and challenge our preferred approach with evidence."

@@ -1,5 +1,15 @@
 # Upstream sources
 
+## Coding 0.8.0
+
+`prior-art` is a Cogine workflow. `architect` adapts Lauren Tan’s
+[pstack architect](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/architect/SKILL.md).
+The Marketplace entry supports automatic selection, checks for reusable
+solutions through `prior-art` and uses Design It Twice for deeper comparisons.
+Its three references retain Matt Pocock’s `codebase-design` source paths and
+per-file commits in `UPSTREAM_LOCK.json`. The two entry points and their
+host metadata are maintained here.
+
 ## Coding 0.7.0 — 2026-12-16
 
 The Marketplace adaptation of `devex-review` combines design and hands-on
@@ -117,7 +127,7 @@ Codex and Claude Code can discover the same bundle from one Marketplace entry.
 - Current pinned commit: `6654f6b60cd9d5be8b54c6fafe44346dabeb3b76`
 - License: MIT
 
-`code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`,
+`code-review`, the `codebase-design` references in `architect`, `diagnosing-bugs`, `domain-modeling`,
 `grilling`,
 `improve-codebase-architecture`, and `tdd` are recorded in the current
 lock. The local `fix-merge-conflicts` entry was retired in Coding 0.4.0
