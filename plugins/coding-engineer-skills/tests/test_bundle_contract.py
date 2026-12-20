@@ -36,11 +36,11 @@ USER_ONLY = {
 
 MODEL_INVOKED = {
     "ai-app-security-audit",
+    "architect",
     "babysit-pr",
     "backlog-ready-spec",
     "catch-up",
     "code-review",
-    "codebase-design",
     "cogine-power-gates",
     "council",
     "devex-review",
@@ -55,6 +55,7 @@ MODEL_INVOKED = {
     "grilling",
     "leaving-pr-comments",
     "modernize",
+    "prior-art",
     "project-verification",
     "shadcn",
     "sol-loop",
@@ -65,8 +66,8 @@ MODEL_INVOKED = {
 }
 
 CURRENT_MATT_IMPORTS = {
+    "architect",
     "code-review",
-    "codebase-design",
     "diagnosing-bugs",
     "domain-modeling",
     "grilling",
@@ -77,10 +78,11 @@ CURRENT_MATT_IMPORTS = {
 }
 
 REQUIRED_SKILL_REFERENCES = {
+    "architect": {"prior-art"},
     "catch-up": {"leaving-pr-comments", "modernize"},
-    "tdd": {"codebase-design"},
+    "tdd": {"architect"},
     "improve-codebase-architecture": {
-        "codebase-design",
+        "architect",
         "grilling",
         "domain-modeling",
     },
@@ -96,10 +98,10 @@ def load_frontmatter(path: Path):
 
 
 class BundleContractTests(unittest.TestCase):
-    def test_inventory_is_exactly_the_approved_40_skills(self):
+    def test_inventory_is_exactly_the_approved_41_skills(self):
         actual = {path.name for path in SKILLS_ROOT.iterdir() if path.is_dir()}
         self.assertEqual(USER_ONLY | MODEL_INVOKED, actual)
-        self.assertEqual(40, len(actual))
+        self.assertEqual(41, len(actual))
 
     def test_engineering_principles_resolves_all_named_references(self):
         root = SKILLS_ROOT / "engineering-principles"
@@ -126,6 +128,28 @@ class BundleContractTests(unittest.TestCase):
                 for target in re.findall(r"\]\(([^)]+)\)", body):
                     if "://" not in target:
                         self.assertTrue((leaf.parent / target).is_file(), target)
+
+    def test_architect_references_resolve_from_design_and_review_callers(self):
+        architect = SKILLS_ROOT / "architect"
+        references = architect / "references"
+        self.assertEqual([architect / "SKILL.md"], list(architect.rglob("SKILL.md")))
+        self.assertFalse((SKILLS_ROOT / "codebase-design").exists())
+        documents = [
+            architect / "SKILL.md",
+            *references.glob("*.md"),
+            SKILLS_ROOT / "tdd" / "SKILL.md",
+            SKILLS_ROOT / "improve-codebase-architecture" / "SKILL.md",
+            SKILLS_ROOT / "improve-codebase-architecture" / "HTML-REPORT.md",
+        ]
+        for document in documents:
+            text = document.read_text(encoding="utf-8")
+            self.assertNotIn("coding-engineer-skills:codebase-design", text)
+            links = re.findall(r"\]\(([^)]+\.md)\)", text)
+            for target in links:
+                if "://" not in target:
+                    self.assertTrue((document.parent / target).is_file(), (document, target))
+        for name in ("deep-modules.md", "deepening.md", "design-it-twice.md"):
+            self.assertIn(f"(references/{name})", documents[0].read_text(encoding="utf-8"))
 
     def test_every_skill_has_matching_frontmatter_and_openai_metadata(self):
         for skill_dir in sorted(SKILLS_ROOT.iterdir()):
@@ -187,7 +211,7 @@ class BundleContractTests(unittest.TestCase):
         readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
         listed = set(re.findall(r"^- `([a-z0-9-]+)`$", readme, re.MULTILINE))
         self.assertEqual(USER_ONLY | MODEL_INVOKED, listed)
-        self.assertIn("40 skill", readme)
+        self.assertIn("41 skill", readme)
         for manifest_path in [
             PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
             PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
@@ -198,7 +222,7 @@ class BundleContractTests(unittest.TestCase):
                 json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text())["version"],
                 manifest["version"],
             )
-            self.assertIn("Forty focused", manifest["description"])
+            self.assertIn("Forty-one focused", manifest["description"])
 
     def test_host_specific_update_instructions_verify_the_installed_version(self):
         readme = (PLUGIN_ROOT.parents[1] / "README.md").read_text(encoding="utf-8")
@@ -228,7 +252,7 @@ class BundleContractTests(unittest.TestCase):
 
     def test_reviewed_upstream_adaptations_preserve_local_safety_contracts(self):
         lock = json.loads((PLUGIN_ROOT / "UPSTREAM_LOCK.json").read_text(encoding="utf-8"))
-        self.assertEqual([], lock["skills"]["codebase-design"]["adaptations"])
+        self.assertEqual("skills/engineering/codebase-design", lock["skills"]["architect"]["upstream_path"])
         self.assertTrue(
             any(
                 "GLOSSARY-MAP.md" in adaptation

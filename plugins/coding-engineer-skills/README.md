@@ -3,7 +3,7 @@
 Coding Engineer Skills is a deliberately curated engineering toolkit for
 Codex and Claude Code. It favors Cogine's own workflows and lightweight
 engineering skills. It does not bundle the full `superpowers` workflow pack.
-The plugin contains 40 skills.
+The plugin contains 41 skills.
 
 Starting with 0.7.0, cross-repository coordination is available separately in
 [Auto Agents](../auto-agents/README.md). Install it before upgrading if you use
@@ -29,9 +29,10 @@ Each can be invoked independently.
 - `to-spec`
 - `to-tickets`
 
-### Architecture, domain, debugging, and testing — 8
+### Architecture, domain, debugging, and testing — 9
 
-- `codebase-design`
+- `prior-art`
+- `architect`
 - `domain-modeling`
 - `engineering-principles`
 - `grilling`
@@ -39,6 +40,13 @@ Each can be invoked independently.
 - `diagnosing-bugs`
 - `tdd`
 - `project-verification`
+
+Use `prior-art` to check what a project can reuse and to challenge a proposed
+fix with evidence from comparable systems. Use `architect` to compare two
+designs before coding. It replaces `codebase-design` and includes its
+[glossary](skills/architect/references/deep-modules.md),
+[dependency guidance](skills/architect/references/deepening.md) and
+[Design It Twice](skills/architect/references/design-it-twice.md) method.
 
 Use `diagnosing-bugs` with a reproducible failure or a captured incident.
 Use `project-verification` to create a repository-local acceptance skill or to
@@ -111,7 +119,7 @@ Its [index](skills/engineering-principles/SKILL.md) links all 24 rules.
   duplicate checks, guards, catches and recovery layers. It offers suggestions,
   with practical examples and deeper references available as needed.
 - `improve-codebase-architecture` coordinates `grilling`, `domain-modeling`,
-  and `codebase-design`. The pure `grill-with-docs` composition alias is not
+  and `architect`. The pure `grill-with-docs` composition alias is not
   bundled because both underlying skills remain independently available.
 - Platform-specialist packs such as iOS, macOS, Cloudflare, and vendor service
   integrations are not part of this core plugin.
@@ -119,7 +127,7 @@ Its [index](skills/engineering-principles/SKILL.md) links all 24 rules.
   GitHub CLI, Playwright, or a browser-capable host. Their instructions retain
   their own capability checks and fallbacks.
 - Thirteen workflow commands are explicit-only in both hosts. The remaining
-  twenty-seven skills are model-invokable. Full skill bodies are loaded only
+  twenty-eight skills are model-invokable. Full skill bodies are loaded only
   when invoked.
 - Local cross-skill calls use the full `coding-engineer-skills:<skill>`
   identity. The unmodified tstack skills keep their upstream references.

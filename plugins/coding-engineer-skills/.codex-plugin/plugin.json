@@ -1,7 +1,7 @@
 {
   "name": "coding-engineer-skills",
-  "version": "0.7.1",
-  "description": "Forty focused engineering skills for planning, implementation, architecture, review, testing, and PR delivery.",
+  "version": "0.8.0",
+  "description": "Forty-one focused engineering skills for planning, implementation, architecture, review, testing, and PR delivery.",
   "author": {
     "name": "Cogine AI",
     "url": "https://github.com/cogine-ai"
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Coding Engineer Skills",
     "shortDescription": "A focused software-engineering toolkit for Cogine.",
-    "longDescription": "Forty skills cover specs, implementation, domain modeling, isolated worktrees, frontend development, debugging, testing, independent review, security, and PR delivery. Thirteen commands require explicit invocation. Models can invoke the other twenty-seven skills.",
+    "longDescription": "Forty-one skills cover reuse research, architecture, specs, implementation, domain modeling, isolated worktrees, frontend development, debugging, testing, independent review, security, and PR delivery. Thirteen commands require explicit invocation. Models can invoke the other twenty-eight skills.",
     "developerName": "Cogine AI",
     "category": "Developer Tools",
     "capabilities": [
