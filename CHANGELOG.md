@@ -1,6 +1,6 @@
 # Changelog
 
-## Coding Engineer Skills 0.8.0 — local candidate
+## Coding Engineer Skills 0.8.0 — 2026-12-20
 
 - Add `prior-art` to check existing implementations, verify external precedents and challenge a proposed design or fix.
 - Move `codebase-design` into `architect`. Use `architect` for design comparisons, the deep-module glossary, dependency guidance and Design It Twice. TDD and architecture reviews now read the same references directly.
